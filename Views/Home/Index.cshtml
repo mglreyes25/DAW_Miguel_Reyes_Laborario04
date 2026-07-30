@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="p-4 mb-4 bg-light rounded-3 shadow-sm">
+    <h1 class="display-6">Gestión de Órdenes de Producción</h1>
+    <p class="text-muted">Panel de control de la fábrica de zapatos — Calzado Innovador S.A.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">Total de órdenes</h6>
+                <p class="display-6 mb-0">@ViewBag.TotalOrdenes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-secondary shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">Pendientes</h6>
+                <p class="display-6 mb-0">@ViewBag.OrdenesPendientes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">En proceso</h6>
+                <p class="display-6 mb-0">@ViewBag.OrdenesEnProceso</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">Completadas</h6>
+                <p class="display-6 mb-0">@ViewBag.OrdenesCompletadas</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">📦 Órdenes de Producción</h5>
+                <p class="card-text">Administra las órdenes: crea, edita, consulta el detalle y controla el avance de cada una según los procesos completados.</p>
+                <a asp-controller="OrdenesProduccion" asp-action="Index" class="btn btn-primary">Ver órdenes</a>
+                <a asp-controller="OrdenesProduccion" asp-action="Create" class="btn btn-outline-primary">Nueva orden</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">⚙️ Procesos de Fabricación</h5>
+                <p class="card-text">Administra el catálogo de procesos (corte, costura, ensamblado, control de calidad, empaque, etc.) que luego se asocian a las órdenes.</p>
+                <a asp-controller="ProcesosFabricacion" asp-action="Index" class="btn btn-primary">Ver procesos</a>
+                <a asp-controller="ProcesosFabricacion" asp-action="Create" class="btn btn-outline-primary">Nuevo proceso</a>
+            </div>
+        </div>
+    </div>
+</div>

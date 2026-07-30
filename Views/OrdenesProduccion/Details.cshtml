@@ -1,0 +1,105 @@
+@model OrdenProduccion
+@{
+    ViewData["Title"] = "Detalle de la Orden";
+    var badgeClass = Model.Estado switch
+    {
+        EstadoOrden.Completada => "bg-success",
+        EstadoOrden.EnProceso => "bg-warning text-dark",
+        _ => "bg-secondary"
+    };
+}
+
+<h2>🔎 Detalle de Orden — @Model.NumeroOrden</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">N° de orden</dt>
+                    <dd class="col-sm-7">@Model.NumeroOrden</dd>
+                    <dt class="col-sm-5">Producto</dt>
+                    <dd class="col-sm-7">@Model.NombreProducto</dd>
+                    <dt class="col-sm-5">Cantidad a producir</dt>
+                    <dd class="col-sm-7">@Model.CantidadAProducir</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Fecha de creación</dt>
+                    <dd class="col-sm-7">@Model.FechaCreacion.ToString("dd/MM/yyyy")</dd>
+                    <dt class="col-sm-5">Entrega estimada</dt>
+                    <dd class="col-sm-7">@Model.FechaEntregaEstimada.ToString("dd/MM/yyyy")</dd>
+                    <dt class="col-sm-5">Estado</dt>
+                    <dd class="col-sm-7"><span class="badge @badgeClass">@Model.Estado</span></dd>
+                </dl>
+            </div>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Model.Observaciones))
+        {
+            <hr />
+            <p><strong>Observaciones:</strong> @Model.Observaciones</p>
+        }
+
+        <hr />
+        <p class="mb-1"><strong>Avance general</strong></p>
+        <div class="progress" style="height: 22px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width:@(Model.PorcentajeAvance)%;">
+                @Model.PorcentajeAvance%
+            </div>
+        </div>
+        <small class="text-muted">@Model.ProcesosCompletados de @Model.TotalProcesos procesos completados</small>
+    </div>
+</div>
+
+<h4>Procesos de fabricación asociados</h4>
+<div class="table-responsive">
+    <table class="table table-striped bg-white shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Proceso</th>
+                <th>Duración estimada (h)</th>
+                <th>Completado</th>
+                <th>Fecha de finalización</th>
+                <th class="text-end">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var op in Model.OrdenesProcesos.OrderBy(o => o.ProcesoFabricacion!.Nombre))
+        {
+            <tr>
+                <td>@op.ProcesoFabricacion!.Nombre</td>
+                <td>@op.ProcesoFabricacion.DuracionEstimadaHoras</td>
+                <td>
+                    @if (op.Completado)
+                    {
+                        <span class="badge bg-success">✔ Completado</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Pendiente</span>
+                    }
+                </td>
+                <td>@(op.FechaCompletado?.ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                <td class="text-end">
+                    <form asp-action="ToggleProceso" method="post" class="d-inline">
+                        <input type="hidden" name="ordenId" value="@Model.Id" />
+                        <input type="hidden" name="procesoId" value="@op.ProcesoFabricacionId" />
+                        @if (op.Completado)
+                        {
+                            <button type="submit" class="btn btn-sm btn-outline-warning">Marcar como pendiente</button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-sm btn-outline-success">Marcar completado</button>
+                        }
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar orden</a>
+<a asp-action="Index" class="btn btn-secondary">Volver al listado</a>

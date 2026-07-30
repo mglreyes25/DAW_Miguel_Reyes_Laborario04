@@ -1,0 +1,34 @@
+@model OrdenProduccion
+@{
+    ViewData["Title"] = "Eliminar Orden de Producción";
+}
+
+<h2>🗑️ Eliminar Orden de Producción</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro que desea eliminar esta orden? Se eliminarán también sus asociaciones con procesos de fabricación.
+    Esta acción no se puede deshacer.
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">N° de orden</dt>
+            <dd class="col-sm-9">@Model.NumeroOrden</dd>
+            <dt class="col-sm-3">Producto</dt>
+            <dd class="col-sm-9">@Model.NombreProducto</dd>
+            <dt class="col-sm-3">Cantidad</dt>
+            <dd class="col-sm-9">@Model.CantidadAProducir</dd>
+            <dt class="col-sm-3">Procesos asociados</dt>
+            <dd class="col-sm-9">
+                @string.Join(", ", Model.OrdenesProcesos.Select(op => op.ProcesoFabricacion!.Nombre))
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

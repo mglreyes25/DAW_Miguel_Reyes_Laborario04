@@ -1,0 +1,80 @@
+@model OrdenProduccionFormViewModel
+@{
+    ViewData["Title"] = "Editar Orden de Producción";
+}
+
+<h2>✏️ Editar Orden de Producción</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Orden.Id" />
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Orden.NumeroOrden" class="form-label"></label>
+                    <input asp-for="Orden.NumeroOrden" class="form-control" />
+                    <span asp-validation-for="Orden.NumeroOrden" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Orden.NombreProducto" class="form-label"></label>
+                    <input asp-for="Orden.NombreProducto" class="form-control" />
+                    <span asp-validation-for="Orden.NombreProducto" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Orden.CantidadAProducir" class="form-label"></label>
+                    <input asp-for="Orden.CantidadAProducir" class="form-control" type="number" min="1" />
+                    <span asp-validation-for="Orden.CantidadAProducir" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Orden.FechaCreacion" class="form-label"></label>
+                    <input asp-for="Orden.FechaCreacion" class="form-control" type="date" />
+                    <span asp-validation-for="Orden.FechaCreacion" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Orden.FechaEntregaEstimada" class="form-label"></label>
+                    <input asp-for="Orden.FechaEntregaEstimada" class="form-control" type="date" />
+                    <span asp-validation-for="Orden.FechaEntregaEstimada" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Orden.Observaciones" class="form-label"></label>
+                <textarea asp-for="Orden.Observaciones" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Orden.Observaciones" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Procesos de fabricación asociados</label>
+                <div class="border rounded p-3 bg-light">
+                    <div class="row">
+                        @foreach (var proceso in Model.ProcesosDisponibles)
+                        {
+                            <div class="col-md-4 form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="procesosSeleccionados"
+                                       value="@proceso.ProcesoId" id="proc_@proceso.ProcesoId"
+                                       checked="@proceso.Seleccionado" />
+                                <label class="form-check-label" for="proc_@proceso.ProcesoId">@proceso.Nombre</label>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <small class="text-muted">
+                    Una orden debe tener al menos un proceso asociado. Si desmarcas un proceso ya completado,
+                    se eliminará esa asociación (y su historial de avance).
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

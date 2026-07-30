@@ -1,0 +1,20 @@
+body {
+  background-color: #f4f6f8;
+}
+
+.navbar-brand {
+  letter-spacing: 0.5px;
+}
+
+.card {
+  border: none;
+  border-radius: 0.6rem;
+}
+
+.table thead.table-dark th {
+  vertical-align: middle;
+}
+
+footer {
+  background-color: #ffffff;
+}

@@ -1,0 +1,29 @@
+@model ProcesoFabricacion
+@{
+    ViewData["Title"] = "Eliminar Proceso";
+}
+
+<h2>🗑️ Eliminar Proceso de Fabricación</h2>
+
+<div class="alert alert-warning">¿Está seguro que desea eliminar este proceso? Esta acción no se puede deshacer.</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Nombre</dd>
+            <dt class="col-sm-3">Descripción</dt>
+            <dd class="col-sm-9">@Model.Descripcion</dd>
+            <dt class="col-sm-3">Duración estimada</dt>
+            <dd class="col-sm-9">@Model.DuracionEstimadaHoras horas</dd>
+            <dt class="col-sm-3">Órdenes que lo usan</dt>
+            <dd class="col-sm-9">@Model.OrdenesProcesos.Count</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
